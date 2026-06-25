@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="معمل السلام للتحاليل الطبية - دقة في النتائج، سرعة في الخدمة، وثقة تستحقها. خدمات تحاليل طبية، زيارات منزلية، ونتائج أونلاين.">
+    <meta name="keywords" content="معمل السلام, تحاليل طبية, زيارات منزلية, نتائج أونلاين, Al Salam Laboratory">
+    <meta name="author" content="Al Salam Laboratory">
+    <title>معمل السلام | Al Salam Laboratory</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============ LOADING SCREEN ============ -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-icon">
+                <i class="fas fa-flask"></i>
+            </div>
+            <div class="loader-text" data-ar="معمل السلام" data-en="Al Salam Laboratory">معمل السلام</div>
+            <div class="loader-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- ============ HEADER / NAVBAR ============ -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+          <a href="#home" class="logo">
+    <div class="logo-icon">
+        <i class="fas fa-flask"></i>
+    </div>
+
+    <div class="logo-texts">
+        <span class="logo-main"
+              data-ar="معمل السلام"
+              data-en="Al Salam Lab">
+            معمل السلام
+        </span>
+
+        <span class="logo-doctor"
+              data-ar="د/ أيمن عبده"
+              data-en="Dr. Ayman Abdou">
+            د/ أيمن عبده
+        </span>
+    </div>
+</a>
+
+            <!-- Nav Menu -->
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#home" class="nav-link" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                    <li class="dropdown">
+                        <a href="#services" class="nav-link" data-ar="الخدمات" data-en="Services">الخدمات <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#tests" data-ar="التحاليل والعروض" data-en="Tests & Offers">التحاليل والعروض</a></li>
+                            <li><a href="#home-visit" data-ar="الزيارات المنزلية" data-en="Home Visits">الزيارات المنزلية</a></li>
+                            <li><a href="#preparation" data-ar="التحضيرات" data-en="Preparations">التحضيرات</a></li>
+                            <li><a href="#results" data-ar="النتائج أونلاين" data-en="Online Results">النتائج أونلاين</a></li>
+                            <li><a href="#contact" data-ar="استشارات طبية" data-en="Medical Consultations">استشارات طبية</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#about" class="nav-link" data-ar="عن السلام" data-en="About">عن السلام</a></li>
+                    <li><a href="#faq" class="nav-link" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a></li>
+                    <li><a href="#contact" class="nav-link" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+                    <li><a href="#" class="nav-link login-btn" data-ar="تسجيل الدخول" data-en="Login" id="loginBtn">تسجيل الدخول</a></li>
+                </ul>
+            </nav>
+
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+                <button class="icon-btn" id="darkModeToggle" aria-label="Dark Mode"><i class="fas fa-moon"></i></button>
+                <button class="icon-btn lang-btn" id="langToggle" aria-label="Language">
+                    <span id="langText">EN</span>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ SEARCH POPUP ============ -->
+    <div class="search-popup" id="searchPopup">
+        <div class="search-popup-content">
+            <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="ابحث في الموقع..." data-ar-placeholder="ابحث في الموقع..." data-en-placeholder="Search the site...">
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <!-- Floating Medical Icons -->
+        <div class="floating-icons">
+            <i class="fas fa-flask float-icon" style="--i:0"></i>
+            <i class="fas fa-microscope float-icon" style="--i:1"></i>
+            <i class="fas fa-heartbeat float-icon" style="--i:2"></i>
+            <i class="fas fa-dna float-icon" style="--i:3"></i>
+            <i class="fas fa-syringe float-icon" style="--i:4"></i>
+            <i class="fas fa-vial float-icon" style="--i:5"></i>
+        </div>
+        <div class="container hero-content">
+            <h1 class="hero-title" data-ar="معمل السلام للتحاليل الطبية" data-en="Al Salam Medical Laboratory">معمل السلام للتحاليل الطبية</h1>
+            <p class="hero-subtitle" data-ar="دقة في النتائج، سرعة في الخدمة، وثقة تستحقها." data-en="Accuracy in results, speed in service, and trust you deserve.">دقة في النتائج، سرعة في الخدمة، وثقة تستحقها.</p>
+            <div class="hero-buttons">
+                <a href="#booking" class="btn btn-primary" data-ar="احجز الآن" data-en="Book Now">احجز الآن</a>
+                <a href="#home-visit" class="btn btn-outline" data-ar="اطلب زيارة منزلية" data-en="Request Home Visit">اطلب زيارة منزلية</a>
+            </div>
+        </div>
+        <div class="scroll-down">
+            <a href="#booking"><i class="fas fa-chevron-down"></i></a>
+        </div>
+    </section>
+
+    <!-- ============ QUICK BOOKING SECTION ============ -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="احجز موعدك" data-en="Book Appointment">احجز موعدك</span>
+                <h2 data-ar="حجز سريع للتحاليل" data-en="Quick Test Booking">حجز سريع للتحاليل</h2>
+                <p data-ar="احجز موعدك بسهولة في دقائق معدودة" data-en="Book your appointment easily in minutes">احجز موعدك بسهولة في دقائق معدودة</p>
+            </div>
+            <form class="booking-form glass reveal" id="bookingForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label data-ar="الاسم" data-en="Name">الاسم</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="رقم الهاتف" data-en="Phone">رقم الهاتف</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="نوع التحليل" data-en="Test Type">نوع التحليل</label>
+                        <select name="testType" id="testTypeSelect" required>
+                            <option value="" data-price="0" data-ar="اختر التحليل" data-en="Select Test">اختر التحليل</option>
+                            <option value="cbc" data-price="150" data-ar="صورة دم كاملة" data-en="CBC">صورة دم كاملة</option>
+                            <option value="liver" data-price="250" data-ar="وظائف الكبد" data-en="Liver Function">وظائف الكبد</option>
+                            <option value="kidney" data-price="220" data-ar="وظائف الكلى" data-en="Kidney Function">وظائف الكلى</option>
+                            <option value="thyroid" data-price="350" data-ar="غدة درقية" data-en="Thyroid Profile">غدة درقية</option>
+                            <option value="diabetes" data-price="200" data-ar="سكري" data-en="Diabetes Profile">سكري</option>
+                            <option value="vitamin" data-price="300" data-ar="فيتامين د" data-en="Vitamin D">فيتامين د</option>
+                            <option value="family" data-price="1200" data-ar="باقة العائلة" data-en="Family Package">باقة العائلة</option>
+                            <option value="full-checkup" data-price="2100" data-ar="باقة الفحص الشامل" data-en="Full Checkup Package">باقة الفحص الشامل</option>
+                            <option value="diabetes-pkg" data-price="600" data-ar="باقة السكري" data-en="Diabetes Package">باقة السكري</option>
+                            <option value="women" data-price="1020" data-ar="باقة صحة المرأة" data-en="Women's Health Package">باقة صحة المرأة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="التاريخ" data-en="Date">التاريخ</label>
+                        <input type="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="الوقت" data-en="Time">الوقت</label>
+                        <input type="time" name="time" required>
+                    </div>
+                    <div class="form-group form-group-full">
+                        <label data-ar="زيارة منزلية" data-en="Home Visit">زيارة منزلية</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="homeVisit" value="yes">
+                                <span class="radio-circle"></span>
+                                <span data-ar="نعم" data-en="Yes">نعم</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="homeVisit" value="no" checked>
+                                <span class="radio-circle"></span>
+                                <span data-ar="لا" data-en="No">لا</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="الإجمالي" data-en="Total">الإجمالي</label>
+                        <div class="booking-total" id="bookingTotalDisplay">
+                            <span class="booking-total-value" id="bookingTotal">0</span>
+                            <span data-ar="ج.م" data-en="EGP">ج.م</span>
+                        </div>
+                        <input type="hidden" name="totalPrice" id="totalPriceInput" value="0">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-ar="تأكيد الحجز" data-en="Confirm Booking">تأكيد الحجز</button>
+            </form>
+
+            <div class="booking-cart glass reveal" id="bookingCart" hidden>
+                <div class="success-message show" id="bookingSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-ar="تم تأكيد حجزك بنجاح! سنتواصل معك قريباً." data-en="Booking confirmed successfully! We'll contact you soon.">تم تأكيد حجزك بنجاح! سنتواصل معك قريباً.</span>
+                </div>
+                <div class="booking-cart-header">
+                    <div class="booking-cart-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <div>
+                        <h3 data-ar="الحجز" data-en="Booking">الحجز</h3>
+                        <p class="booking-ref" id="bookingRef"></p>
+                    </div>
+                </div>
+                <div class="booking-cart-body" id="bookingCartBody"></div>
+                <p class="booking-cart-note" data-ar="حدّث الصفحة لإجراء حجز جديد" data-en="Refresh the page to make a new booking">حدّث الصفحة لإجراء حجز جديد</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STATISTICS SECTION ============ -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card reveal">
+                    <i class="fas fa-users"></i>
+                    <h3 class="counter" data-target="50000">0</h3>
+                    <p data-ar="عميل" data-en="Clients">عميل</p>
+                </div>
+                <div class="stat-card reveal">
+                    <i class="fas fa-vial"></i>
+                    <h3 class="counter" data-target="100">0</h3>
+                    <p data-ar="نوع تحليل" data-en="Test Types">نوع تحليل</p>
+                </div>
+                <div class="stat-card reveal">
+                    <i class="fas fa-award"></i>
+                    <h3 class="counter" data-target="15">0</h3>
+                    <p data-ar="سنة خبرة" data-en="Years Experience">سنة خبرة</p>
+                </div>
+                <div class="stat-card reveal">
+                    <i class="fas fa-smile"></i>
+                    <h3 class="counter" data-target="98">0</h3>
+                    <p data-ar="نسبة رضا العملاء" data-en="Satisfaction Rate">نسبة رضا العملاء</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="من نحن" data-en="About Us">من نحن</span>
+                <h2 data-ar="عن معمل السلام" data-en="About Al Salam">عن معمل السلام</h2>
+            </div>
+            <p class="about-text reveal" data-ar="يُعد معمل السلام من المعامل الطبية الرائدة التي تقدم خدمات التحاليل الطبية بأعلى معايير الجودة والدقة. نسعى إلى توفير نتائج موثوقة وسريعة باستخدام أحدث الأجهزة والتقنيات الطبية، مع فريق متخصص يحرص على تقديم أفضل رعاية وخدمة لمرضانا، كما نوفر خدمات الزيارات المنزلية لتسهيل إجراء التحاليل في راحة وأمان." data-en="Al Salam Laboratory is one of the leading medical laboratories providing medical testing services with the highest quality and accuracy standards. We strive to provide reliable and fast results using the latest medical devices and technologies, with a specialized team keen to provide the best care and service to our patients, and we also provide home visit services to facilitate testing in comfort and safety.">يُعد معمل السلام من المعامل الطبية الرائدة التي تقدم خدمات التحاليل الطبية بأعلى معايير الجودة والدقة. نسعى إلى توفير نتائج موثوقة وسريعة باستخدام أحدث الأجهزة والتقنيات الطبية، مع فريق متخصص يحرص على تقديم أفضل رعاية وخدمة لمرضانا، كما نوفر خدمات الزيارات المنزلية لتسهيل إجراء التحاليل في راحة وأمان.</p>
+            <div class="about-cards">
+                <div class="about-card glass reveal">
+                    <div class="about-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3 data-ar="رسالتنا" data-en="Our Mission">رسالتنا</h3>
+                    <p data-ar="تقديم خدمات تحاليل طبية دقيقة وموثوقة بأعلى معايير الجودة العالمية لخدمة صحة المجتمع." data-en="Providing accurate and reliable medical testing services with the highest global quality standards to serve community health.">تقديم خدمات تحاليل طبية دقيقة وموثوقة بأعلى معايير الجودة العالمية لخدمة صحة المجتمع.</p>
+                </div>
+                <div class="about-card glass reveal">
+                    <div class="about-icon"><i class="fas fa-eye"></i></div>
+                    <h3 data-ar="رؤيتنا" data-en="Our Vision">رؤيتنا</h3>
+                    <p data-ar="أن نكون المعمل الطبي الرائد في المنطقة والوجهة الأولى للمرضى في خدمات التحاليل الطبية." data-en="To be the leading medical laboratory in the region and the first destination for patients in medical testing services.">أن نكون المعمل الطبي الرائد في المنطقة والوجهة الأولى للمرضى في خدمات التحاليل الطبية.</p>
+                </div>
+                <div class="about-card glass reveal">
+                    <div class="about-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3 data-ar="قيمنا" data-en="Our Values">قيمنا</h3>
+                    <p data-ar="الدقة، النزاهة، الاهتمام بالمريض، الابتكار المستمر، والالتزام بأعلى المعايير المهنية والأخلاقية." data-en="Accuracy, integrity, patient care, continuous innovation, and commitment to the highest professional and ethical standards.">الدقة، النزاهة، الاهتمام بالمريض، الابتكار المستمر، والالتزام بأعلى المعايير المهنية والأخلاقية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SERVICES SECTION ============ -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="خدماتنا" data-en="Our Services">خدماتنا</span>
+                <h2 data-ar="خدمات معمل السلام" data-en="Our Services">خدمات معمل السلام</h2>
+                <p data-ar="نقدم مجموعة شاملة من الخدمات الطبية لتلبية احتياجاتك" data-en="We offer a comprehensive range of medical services">نقدم مجموعة شاملة من الخدمات الطبية لتلبية احتياجاتك</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass reveal">
+                    <div class="service-icon"><i class="fas fa-vial"></i></div>
+                    <h3 data-ar="التحاليل والعروض" data-en="Tests & Offers">التحاليل والعروض</h3>
+                    <p data-ar="مجموعة شاملة من التحاليل الطبية بأحدث الأجهزة وأفضل الأسعار." data-en="A comprehensive range of medical tests with the latest equipment and best prices.">مجموعة شاملة من التحاليل الطبية بأحدث الأجهزة وأفضل الأسعار.</p>
+                    <a href="#tests" class="learn-more" data-ar="اعرف المزيد" data-en="Learn More">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card glass reveal">
+                    <div class="service-icon"><i class="fas fa-house-user"></i></div>
+                    <h3 data-ar="الزيارات المنزلية" data-en="Home Visits">الزيارات المنزلية</h3>
+                    <p data-ar="خدمة سحب العينات من المنزل بكل سهولة وأمان وفي الوقت المناسب لك." data-en="Home sample collection service with ease, safety, and at your convenience.">خدمة سحب العينات من المنزل بكل سهولة وأمان وفي الوقت المناسب لك.</p>
+                    <a href="#home-visit" class="learn-more" data-ar="اعرف المزيد" data-en="Learn More">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card glass reveal">
+                    <div class="service-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3 data-ar="التحضيرات" data-en="Preparations">التحضيرات</h3>
+                    <p data-ar="إرشادات التحضير قبل إجراء التحاليل لضمان دقة النتائج." data-en="Preparation guidelines before testing to ensure accurate results.">إرشادات التحضير قبل إجراء التحاليل لضمان دقة النتائج.</p>
+                    <a href="#preparation" class="learn-more" data-ar="اعرف المزيد" data-en="Learn More">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card glass reveal">
+                    <div class="service-icon"><i class="fas fa-laptop-medical"></i></div>
+                    <h3 data-ar="النتائج أونلاين" data-en="Online Results">النتائج أونلاين</h3>
+                    <p data-ar="احصل على نتائج تحاليلك إلكترونياً بسرعة وأمان من أي مكان." data-en="Get your test results electronically quickly and securely from anywhere.">احصل على نتائج تحاليلك إلكترونياً بسرعة وأمان من أي مكان.</p>
+                    <a href="#results" class="learn-more" data-ar="اعرف المزيد" data-en="Learn More">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card glass reveal">
+                    <div class="service-icon"><i class="fas fa-user-md"></i></div>
+                    <h3 data-ar="استشارات طبية" data-en="Medical Consultations">استشارات طبية</h3>
+                    <p data-ar="استشارات طبية متخصصة لشرح نتائج التحاليل وتقديم النصائح." data-en="Specialized medical consultations to explain test results and provide advice.">استشارات طبية متخصصة لشرح نتائج التحاليل وتقديم النصائح.</p>
+                    <a href="#contact" class="learn-more" data-ar="اعرف المزيد" data-en="Learn More">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FEATURED MEDICAL TESTS ============ -->
+    <section class="tests-section" id="tests">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="تحاليل مميزة" data-en="Featured Tests">تحاليل مميزة</span>
+                <h2 data-ar="أشهر التحاليل الطبية" data-en="Popular Medical Tests">أشهر التحاليل الطبية</h2>
+            </div>
+            <div class="tests-grid">
+                <div class="test-card glass reveal">
+                    <div class="test-icon"><i class="fas fa-tint"></i></div>
+                    <h3>CBC <span data-ar="صورة دم كاملة" data-en="Complete Blood Count">صورة دم كاملة</span></h3>
+                    <p data-ar="تحليل شامل لخلايا الدم للكشف عن فقر الدم والالتهابات." data-en="Comprehensive blood cell analysis to detect anemia and infections.">تحليل شامل لخلايا الدم للكشف عن فقر الدم والالتهابات.</p>
+                    <div class="test-footer">
+                        <span class="price">150 <span data-ar="ج.م" data-en="EGP">ج.م</span></span>
+                        <a href="#booking" class="btn btn-small book-item-btn" data-test="cbc" data-price="150" data-ar="احجز الآن" data-en="Book Now">احجز الآن</a>
+                    </div>
+                </div>
+                <div class="test-card glass reveal">
+                    <div class="test-icon"><i class="fas fa-liver"></i></div>
+                    <h3>Liver Function <span data-ar="وظائف الكبد" data-en="Liver Function">وظائف الكبد</span></h3>
+                    <p data-ar="تقييم كفاءة الكبد ووظائفه الحيوية في الجسم." data-en="Assessment of liver efficiency and its vital functions.">تقييم كفاءة الكبد ووظائفه الحيوية في الجسم.</p>
+                    <div class="test-footer">
+                        <span class="price">250 <span data-ar="ج.م" data-en="EGP">ج.م</span></span>
+                        <a href="#booking" class="btn btn-small book-item-btn" data-test="liver" data-price="250" data-ar="احجز الآن" data-en="Book Now">احجز الآن</a>
+                    </div>
+                </div>
+                <div class="test-card glass reveal">
+                    <div class="test-icon"><i class="fas fa-kidneys"></i></div>
+                    <h3>Kidney Function <span data-ar="وظائف الكلى" data-en="Kidney Function">وظائف الكلى</span></h3>
+                    <p data-ar="فحص كفاءة الكلى ومدى قدرتها على تنقية الدم." data-en="Examination of kidney efficiency and its ability to purify blood.">فحص كفاءة الكلى ومدى قدرتها على تنقية الدم.</p>
+                    <div class="test-footer">
+                        <span class="price">220 <span data-ar="ج.م" data-en="EGP">ج.م</span></span>
+                        <a href="#booking" class="btn btn-small book-item-btn" data-test="kidney" data-price="220" data-ar="احجز الآن" data-en="Book Now">احجز الآن</a>
+                    </div>
+                </div>
+                <div class="test-card glass reveal">
+                    <div class="test-icon"><i class="fas fa-dna"></i></div>
+                    <h3>Thyroid Profile <span data-ar="غدة درقية" data-en="Thyroid Profile">غدة درقية</span></h3>
+                    <p data-ar="قياس هرمونات الغدة الدرقية للكشف عن اضطراباتها." data-en="Measurement of thyroid hormones to detect disorders.">قياس هرمونات الغدة الدرقية للكشف عن اضطراباتها.</p>
+                    <div class="test-footer">
+                        <span class="price">350 <span data-ar="ج.م" data-en="EGP">ج.م</span></span>
+                        <a href="#booking" class="btn btn-small book-item-btn" data-test="thyroid" data-price="350" data-ar="احجز الآن" data-en="Book Now">احجز الآن</a>
+                    </div>
+                </div>
+                <div class="test-card glass reveal">
+                    <div class="test-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Diabetes Profile <span data-ar="ملف السكري" data-en="Diabetes Profile">ملف السكري</span></h3>
+                    <p data-ar="متابعة مستوى السكر في الدم والسكر التراكمي." data-en="Monitoring blood sugar levels and HbA1c.">متابعة مستوى السكر في الدم والسكر التراكمي.</p>
+                    <div class="test-footer">
+                        <span class="price">200 <span data-ar="ج.م" data-en="EGP">ج.م</span></span>
+                        <a href="#booking" class="btn btn-small book-item-btn" data-test="diabetes" data-price="200" data-ar="احجز الآن" data-en="Book Now">احجز الآن</a>
+                    </div>
+                </div>
+                <div class="test-card glass reveal">
+                    <div class="test-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Vitamin D <span data-ar="فيتامين د" data-en="Vitamin D">فيتامين د</span></h3>
+                    <p data-ar="قياس مستوى فيتامين د في الجسم لضمان صحة العظام." data-en="Measuring vitamin D levels to ensure bone health.">قياس مستوى فيتامين د في الجسم لضمان صحة العظام.</p>
+                    <div class="test-footer">
+                        <span class="price">300 <span data-ar="ج.م" data-en="EGP">ج.م</span></span>
+                        <a href="#booking" class="btn btn-small book-item-btn" data-test="vitamin" data-price="300" data-ar="احجز الآن" data-en="Book Now">احجز الآن</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SPECIAL OFFERS SECTION ============ -->
+    <section class="offers-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="عروض خاصة" data-en="Special Offers">عروض خاصة</span>
+                <h2 data-ar="باقات وعروض مميزة" data-en="Special Packages & Offers">باقات وعروض مميزة</h2>
+                <p data-ar="وفّر أكثر مع باقاتنا المتكاملة بأسعار مخفضة" data-en="Save more with our integrated packages at discounted prices">وفّر أكثر مع باقاتنا المتكاملة بأسعار مخفضة</p>
+            </div>
+            <div class="offers-grid">
+                <div class="offer-card reveal">
+                    <span class="discount-badge">-20%</span>
+                    <div class="offer-icon"><i class="fas fa-users"></i></div>
+                    <h3 data-ar="باقة العائلة" data-en="Family Package">باقة العائلة</h3>
+                    <p data-ar="فحص شامل لجميع أفراد العائلة بسعر مخفض." data-en="Comprehensive checkup for the whole family at a discounted price.">فحص شامل لجميع أفراد العائلة بسعر مخفض.</p>
+                    <div class="offer-price">
+                        <span class="old-price">1500</span>
+                        <span class="new-price">1200 <span data-ar="ج.م" data-en="EGP">ج.م</span></span>
+                    </div>
+                    <a href="#booking" class="btn btn-primary btn-full book-item-btn" data-test="family" data-price="1200" data-ar="احجز الباقة" data-en="Book Package">احجز الباقة</a>
+                </div>
+                <div class="offer-card featured reveal">
+                    <span class="discount-badge">-30%</span>
+                    <span class="popular-badge" data-ar="الأكثر طلباً" data-en="Most Popular">الأكثر طلباً</span>
+                    <div class="offer-icon"><i class="fas fa-notes-medical"></i></div>
+                    <h3 data-ar="باقة الفحص الشامل" data-en="Full Checkup Package">باقة الفحص الشامل</h3>
+                    <p data-ar="فحص طبي شامل يشمل جميع التحاليل الأساسية والمهمة." data-en="Comprehensive medical checkup including all essential and important tests.">فحص طبي شامل يشمل جميع التحاليل الأساسية والمهمة.</p>
+                    <div class="offer-price">
+                        <span class="old-price">3000</span>
+                        <span class="new-price">2100 <span data-ar="ج.م" data-en="EGP">ج.م</span></span>
+                    </div>
+                    <a href="#booking" class="btn btn-primary btn-full book-item-btn" data-test="full-checkup" data-price="2100" data-ar="احجز الباقة" data-en="Book Package">احجز الباقة</a>
+                </div>
+                <div class="offer-card reveal">
+                    <span class="discount-badge">-25%</span>
+                    <div class="offer-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3 data-ar="باقة السكري" data-en="Diabetes Package">باقة السكري</h3>
+                    <p data-ar="متابعة شاملة لمرضى السكري تشمل جميع التحاليل اللازمة." data-en="Comprehensive monitoring for diabetics including all necessary tests.">متابعة شاملة لمرضى السكري تشمل جميع التحاليل اللازمة.</p>
+                    <div class="offer-price">
+                        <span class="old-price">800</span>
+                        <span class="new-price">600 <span data-ar="ج.م" data-en="EGP">ج.م</span></span>
+                    </div>
+                    <a href="#booking" class="btn btn-primary btn-full book-item-btn" data-test="diabetes-pkg" data-price="600" data-ar="احجز الباقة" data-en="Book Package">احجز الباقة</a>
+                </div>
+                <div class="offer-card reveal">
+                    <span class="discount-badge">-15%</span>
+                    <div class="offer-icon"><i class="fas fa-venus"></i></div>
+                    <h3 data-ar="باقة صحة المرأة" data-en="Women's Health Package">باقة صحة المرأة</h3>
+                    <p data-ar="فحوصات متخصصة لصحة المرأة بأسعار مميزة." data-en="Specialized tests for women's health at special prices.">فحوصات متخصصة لصحة المرأة بأسعار مميزة.</p>
+                    <div class="offer-price">
+                        <span class="old-price">1200</span>
+                        <span class="new-price">1020 <span data-ar="ج.م" data-en="EGP">ج.م</span></span>
+                    </div>
+                    <a href="#booking" class="btn btn-primary btn-full book-item-btn" data-test="women" data-price="1020" data-ar="احجز الباقة" data-en="Book Package">احجز الباقة</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HOME VISIT SECTION ============ -->
+    <section class="home-visit-section" id="home-visit">
+        <div class="container">
+            <div class="home-visit-wrapper">
+                <div class="home-visit-content reveal">
+                    <span class="section-tag" data-ar="زيارات منزلية" data-en="Home Visits">زيارات منزلية</span>
+                    <h2 data-ar="خدمة الزيارات المنزلية" data-en="Home Visit Service">خدمة الزيارات المنزلية</h2>
+                    <p data-ar="نوفر خدمة سحب العينات من منزلك بكل سهولة وأمان، مع فريق طبي متخصص يصل إليك في الوقت المناسب." data-en="We provide home sample collection service with ease and safety, with a specialized medical team reaching you at the right time.">نوفر خدمة سحب العينات من منزلك بكل سهولة وأمان، مع فريق طبي متخصص يصل إليك في الوقت المناسب.</p>
+                    <ul class="home-visit-features">
+                        <li><i class="fas fa-check-circle"></i> <span data-ar="حجز سهل وسريع عبر الموقع أو الهاتف" data-en="Easy and fast booking via website or phone">حجز سهل وسريع عبر الموقع أو الهاتف</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-ar="سحب العينات بسرعة واحترافية" data-en="Fast and professional sample collection">سحب العينات بسرعة واحترافية</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-ar="فريق طبي مدرب ومحترف" data-en="Trained and professional medical team">فريق طبي مدرب ومحترف</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-ar="نتائج في نفس اليوم" data-en="Same-day results">نتائج في نفس اليوم</span></li>
+                    </ul>
+                    <a href="#booking" class="btn btn-primary" data-ar="اطلب زيارة منزلية" data-en="Request Home Visit">اطلب زيارة منزلية</a>
+                </div>
+                <div class="home-visit-illustration reveal">
+                    <div class="illustration-card glass">
+                        <i class="fas fa-house-user"></i>
+                        <div class="illustration-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PREPARATION INSTRUCTIONS SECTION ============ -->
+    <section class="preparation-section" id="preparation">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="التحضيرات" data-en="Preparations">التحضيرات</span>
+                <h2 data-ar="إرشادات التحضير للتحاليل" data-en="Test Preparation Guidelines">إرشادات التحضير للتحاليل</h2>
+                <p data-ar="تعرف على كيفية التحضير للتحاليل لضمان دقة النتائج" data-en="Learn how to prepare for tests to ensure accurate results">تعرف على كيفية التحضير للتحاليل لضمان دقة النتائج</p>
+            </div>
+            <div class="accordion reveal">
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span data-ar="كيف أستعد لتحليل السكر الصائم؟" data-en="How to prepare for fasting blood sugar test?">كيف أستعد لتحليل السكر الصائم؟</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-ar="يجب الصيام لمدة 8-12 ساعة قبل التحليل، مع تجنب تناول أي طعام أو مشروبات تحتوي على سكر. يُسمح بشرب الماء فقط." data-en="You should fast for 8-12 hours before the test, avoiding any food or sugary drinks. Only water is allowed.">يجب الصيام لمدة 8-12 ساعة قبل التحليل، مع تجنب تناول أي طعام أو مشروبات تحتوي على سكر. يُسمح بشرب الماء فقط.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span data-ar="كم ساعة يجب الصيام؟" data-en="How many hours should I fast?">كم ساعة يجب الصيام؟</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-ar="تختلف مدة الصيام حسب نوع التحليل، لكن معظم تحاليل الصيام تتطلب من 8 إلى 12 ساعة. استشر الطبيب أو المعمل لمعرفة المدة المطلوبة." data-en="Fasting duration varies depending on the test type, but most fasting tests require 8 to 12 hours. Consult your doctor or the lab for the required duration.">تختلف مدة الصيام حسب نوع التحليل، لكن معظم تحاليل الصيام تتطلب من 8 إلى 12 ساعة. استشر الطبيب أو المعمل لمعرفة المدة المطلوبة.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span data-ar="هل يمكن شرب الماء قبل التحليل؟" data-en="Can I drink water before testing?">هل يمكن شرب الماء قبل التحليل؟</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-ar="نعم، يُسمح بشرب الماء بكميات معتدلة أثناء فترة الصيام، لكن تجنب المشروبات الأخرى مثل الشاي والقهوة والعصائر." data-en="Yes, drinking water in moderate amounts is allowed during fasting, but avoid other beverages like tea, coffee, and juices.">نعم، يُسمح بشرب الماء بكميات معتدلة أثناء فترة الصيام، لكن تجنب المشروبات الأخرى مثل الشاي والقهوة والعصائر.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span data-ar="هل يمكنني تناول الدواء قبل التحليل؟" data-en="Can I take medication before testing?">هل يمكنني تناول الدواء قبل التحليل؟</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-ar="استشر طبيبك قبل إيقاف أي دواء. بعض الأدوية قد تؤثر على نتائج التحاليل، لذا يجب إخبار المعمل بجميع الأدوية التي تتناولها." data-en="Consult your doctor before stopping any medication. Some medications may affect test results, so inform the lab of all medications you take.">استشر طبيبك قبل إيقاف أي دواء. بعض الأدوية قد تؤثر على نتائج التحاليل، لذا يجب إخبار المعمل بجميع الأدوية التي تتناولها.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ONLINE RESULTS PORTAL ============ -->
+    <section class="results-section" id="results">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="نتائج أونلاين" data-en="Online Results">نتائج أونلاين</span>
+                <h2 data-ar="بوابة النتائج الإلكترونية" data-en="Online Results Portal">بوابة النتائج الإلكترونية</h2>
+                <p data-ar="احصل على نتائج تحاليلك بسهولة وأمان" data-en="Get your test results easily and securely">احصل على نتائج تحاليلك بسهولة وأمان</p>
+            </div>
+            <div class="results-portal glass reveal">
+                <form id="resultsForm">
+                    <div class="form-grid two">
+                        <div class="form-group">
+                            <label data-ar="رقم المريض" data-en="Patient ID">رقم المريض</label>
+                            <input type="text" id="patientId" placeholder="PT-12345" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-ar="الرقم القومي" data-en="National ID">الرقم القومي</label>
+                            <input type="text" id="nationalId" placeholder="29XXXXXXXXXX" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" data-ar="عرض النتيجة" data-en="Show Result">عرض النتيجة</button>
+                </form>
+                <!-- Demo Medical Report -->
+                <div class="medical-report" id="medicalReport" style="display:none;">
+                    <div class="report-header">
+                        <div class="report-logo">
+                            <i class="fas fa-flask"></i>
+                            <span data-ar="معمل السلام" data-en="Al Salam Laboratory">معمل السلام</span>
+                        </div>
+                        <div class="report-date">
+                            <span data-ar="التاريخ:" data-en="Date:">التاريخ:</span> 25/06/2026
+                        </div>
+                    </div>
+                    <div class="report-patient">
+                        <p><strong data-ar="اسم المريض:" data-en="Patient Name:">اسم المريض:</strong> <span data-ar="محمد أحمد" data-en="Mohamed Ahmed">محمد أحمد</span></p>
+                        <p><strong data-ar="رقم المريض:" data-en="Patient ID:">رقم المريض:</strong> PT-12345</p>
+                    </div>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th data-ar="التحليل" data-en="Test">التحليل</th>
+                                <th data-ar="النتيجة" data-en="Result">النتيجة</th>
+                                <th data-ar="النطاق الطبيعي" data-en="Normal Range">النطاق الطبيعي</th>
+                                <th data-ar="الحالة" data-en="Status">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-ar="الهيموجلوبين" data-en="Hemoglobin">الهيموجلوبين</td>
+                                <td>14.2</td>
+                                <td>13-17 g/dL</td>
+                                <td><span class="status normal" data-ar="طبيعي" data-en="Normal">طبيعي</span></td>
+                            </tr>
+                            <tr>
+                                <td data-ar="خلايا الدم البيضاء" data-en="White Blood Cells">خلايا الدم البيضاء</td>
+                                <td>6.8</td>
+                                <td>4-11 K/uL</td>
+                                <td><span class="status normal" data-ar="طبيعي" data-en="Normal">طبيعي</span></td>
+                            </tr>
+                            <tr>
+                                <td data-ar="السكر الصائم" data-en="Fasting Blood Sugar">السكر الصائم</td>
+                                <td>118</td>
+                                <td>70-100 mg/dL</td>
+                                <td><span class="status high" data-ar="مرتفع" data-en="High">مرتفع</span></td>
+                            </tr>
+                            <tr>
+                                <td data-ar="الكوليسترول" data-en="Cholesterol">الكوليسترول</td>
+                                <td>185</td>
+                                <td>&lt;200 mg/dL</td>
+                                <td><span class="status normal" data-ar="طبيعي" data-en="Normal">طبيعي</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="report-footer">
+                        <button class="btn btn-small" onclick="window.print()"><i class="fas fa-print"></i> <span data-ar="طباعة" data-en="Print">طباعة</span></button>
+                        <p class="report-note" data-ar="هذه نتيجة تجريبية لأغراض العرض فقط." data-en="This is a demo result for display purposes only.">هذه نتيجة تجريبية لأغراض العرض فقط.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BMI CALCULATOR ============ -->
+    <section class="bmi-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="حاسبة صحية" data-en="Health Calculator">حاسبة صحية</span>
+                <h2 data-ar="حاسبة مؤشر كتلة الجسم" data-en="BMI Calculator">حاسبة مؤشر كتلة الجسم</h2>
+            </div>
+            <div class="bmi-wrapper glass reveal">
+                <div class="bmi-form">
+                    <div class="form-group">
+                        <label data-ar="الوزن (كجم)" data-en="Weight (kg)">الوزن (كجم)</label>
+                        <input type="number" id="weight" placeholder="70" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="الطول (سم)" data-en="Height (cm)">الطول (سم)</label>
+                        <input type="number" id="height" placeholder="175" min="1">
+                    </div>
+                    <button class="btn btn-primary btn-full" id="calcBMI" data-ar="احسب" data-en="Calculate">احسب</button>
+                </div>
+                <div class="bmi-result" id="bmiResult">
+                    <div class="bmi-value" id="bmiValue">--</div>
+                    <div class="bmi-status" id="bmiStatus" data-ar="أدخل بياناتك" data-en="Enter your data">أدخل بياناتك</div>
+                    <div class="bmi-scale">
+                        <div class="scale-bar">
+                            <span class="scale-point under" data-ar="نحافة" data-en="Underweight"></span>
+                            <span class="scale-point normal" data-ar="طبيعي" data-en="Normal"></span>
+                            <span class="scale-point over" data-ar="زيادة" data-en="Overweight"></span>
+                            <span class="scale-point obese" data-ar="سمنة" data-en="Obese"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS SECTION ============ -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="آراء العملاء" data-en="Testimonials">آراء العملاء</span>
+                <h2 data-ar="ماذا يقول عملاؤنا" data-en="What Our Clients Say">ماذا يقول عملاؤنا</h2>
+            </div>
+            <div class="testimonials-slider reveal">
+                <div class="testimonials-track" id="testimonialsTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p data-ar="خدمة ممتازة ونتائج سريعة ودقيقة. أنصح الجميع بالتعامل مع معمل السلام." data-en="Excellent service, fast and accurate results. I recommend everyone to deal with Al Salam Laboratory.">خدمة ممتازة ونتائج سريعة ودقيقة. أنصح الجميع بالتعامل مع معمل السلام.</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/100?img=5" alt="">
+                            <div>
+                                <h4 data-ar="محمد علي" data-en="Mohamed Ali">محمد علي</h4>
+                                <span data-ar="عميل دائم" data-en="Regular Client">عميل دائم</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p data-ar="الزيارات المنزلية وفّرت عليّ الكثير من الوقت والمجهود. شكراً لخدمتكم الرائعة." data-en="Home visits saved me a lot of time and effort. Thank you for your wonderful service.">الزيارات المنزلية وفّرت عليّ الكثير من الوقت والمجهود. شكراً لخدمتكم الرائعة.</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/100?img=9" alt="">
+                            <div>
+                                <h4 data-ar="فاطمة حسن" data-en="Fatma Hassan">فاطمة حسن</h4>
+                                <span data-ar="ربة منزل" data-en="Housewife">ربة منزل</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p data-ar="نتائج التحاليل تصلني إلكترونياً بسرعة، والطاقم الطبي محترف جداً ومتعاون." data-en="Test results reach me electronically quickly, and the medical staff is very professional and cooperative.">نتائج التحاليل تصلني إلكترونياً بسرعة، والطاقم الطبي محترف جداً ومتعاون.</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/100?img=15" alt="">
+                            <div>
+                                <h4 data-ar="أحمد سمير" data-en="Ahmed Samir">أحمد سمير</h4>
+                                <span data-ar="مهندس" data-en="Engineer">مهندس</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p data-ar="أسعار مناسبة وجودة عالية. أفضل معمل تعاملت معه على الإطلاق." data-en="Reasonable prices and high quality. The best lab I've ever dealt with.">أسعار مناسبة وجودة عالية. أفضل معمل تعاملت معه على الإطلاق.</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/100?img=25" alt="">
+                            <div>
+                                <h4 data-ar="نورا محمود" data-en="Nora Mahmoud">نورا محمود</h4>
+                                <span data-ar="طبيبة" data-en="Doctor">طبيبة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn prev" id="prevBtn"><i class="fas fa-chevron-right"></i></button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                    <button class="slider-btn next" id="nextBtn"><i class="fas fa-chevron-left"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FAQ SECTION ============ -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</span>
+                <h2 data-ar="الأسئلة المتكررة" data-en="Frequently Asked Questions">الأسئلة المتكررة</h2>
+            </div>
+            <div class="accordion reveal">
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span data-ar="كم تستغرق نتائج التحاليل؟" data-en="How long do results take?">كم تستغرق نتائج التحاليل؟</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-ar="تختلف مدة ظهور النتائج حسب نوع التحليل، فبعض التحاليل تظهر نتائجها في نفس اليوم، بينما قد تستغرق تحاليل أخرى من 24 إلى 48 ساعة." data-en="Result time varies depending on the test type. Some tests show results the same day, while others may take 24 to 48 hours.">تختلف مدة ظهور النتائج حسب نوع التحليل، فبعض التحاليل تظهر نتائجها في نفس اليوم، بينما قد تستغرق تحاليل أخرى من 24 إلى 48 ساعة.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span data-ar="هل تتوفر خدمة الزيارات المنزلية؟" data-en="Are home visits available?">هل تتوفر خدمة الزيارات المنزلية؟</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-ar="نعم، نوفر خدمة الزيارات المنزلية لسحب العينات من منزلك. يمكنك حجز موعد عبر الموقع أو الاتصال بنا." data-en="Yes, we provide home visit service for sample collection from your home. You can book an appointment via the website or by calling us.">نعم، نوفر خدمة الزيارات المنزلية لسحب العينات من منزلك. يمكنك حجز موعد عبر الموقع أو الاتصال بنا.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span data-ar="هل يمكنني استلام النتائج أونلاين؟" data-en="Can I receive results online?">هل يمكنني استلام النتائج أونلاين؟</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-ar="نعم، يمكنك استلام نتائج تحاليلك إلكترونياً عبر بوابة النتائج على موقعنا باستخدام رقم المريض والرقم القومي." data-en="Yes, you can receive your test results electronically via the results portal on our website using your patient ID and national ID.">نعم، يمكنك استلام نتائج تحاليلك إلكترونياً عبر بوابة النتائج على موقعنا باستخدام رقم المريض والرقم القومي.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span data-ar="ما هي مواعيد العمل؟" data-en="What are working hours?">ما هي مواعيد العمل؟</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-ar="نعمل يومياً من الساعة 10 صباحاً حتى 10 مساءً. ." data-en="We work daily from 10 AM to 10 PM. except friday is a holiday.">نعمل يومياً من الساعة 10 صباحاً حتى 10 مساءً ماعدا يوم الجمعه اجازه. 
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</span>
+                <h2 data-ar="تواصل مع معمل السلام" data-en="Contact Al Salam">تواصل مع معمل السلام</h2>
+                <p data-ar="نحن هنا للإجابة على استفساراتك في أي وقت" data-en="We're here to answer your inquiries anytime">نحن هنا للإجابة على استفساراتك في أي وقت</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info reveal">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4 data-ar="الهاتف" data-en="Phone">الهاتف</h4>
+                            <p>01224047798</p>
+                            <p>01122527072</p>
+                            <p>01212104825</p>
+                            <p>01003497942</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4 data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</h4>
+                            <p>info@alsalam-lab.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4 data-ar="العنوان" data-en="Address">العنوان</h4>
+                            <p data-ar="34 شارع منصور حلوان ,بجوار فرغلي بتاع العجل و صيداليه ابو والي ,الدور التالت شقه يمين السلم" data-en="34 Mansour Street, Helwan, Cairo, Egypt">34 شارع منصور حلوان ,بجوار فرغلي بتاع العجل و صيداليه ابو والي ,الدور التالت شقه يمين السلم</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/201001234567" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> <span data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">تواصل عبر واتساب</span>
+                    </a>
+                </div>
+                <form class="contact-form glass reveal" id="contactForm">
+                    <div class="form-group">
+                        <label data-ar="الاسم" data-en="Name">الاسم</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="رقم الهاتف" data-en="Phone">رقم الهاتف</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="الرسالة" data-en="Message">الرسالة</label>
+                        <textarea name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</button>
+                    <div class="success-message" id="contactSuccess">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-ar="تم إرسال رسالتك بنجاح! سنرد عليك قريباً." data-en="Message sent successfully! We'll reply soon.">تم إرسال رسالتك بنجاح! سنرد عليك قريباً.</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <div class="logo-icon"><i class="fas fa-flask"></i></div>
+                        <span class="logo-text" data-ar="معمل السلام" data-en="Al Salam Lab">معمل السلام</span>
+                    </div>
+                    <p data-ar="معمل السلام للتحاليل الطبية، دقة في النتائج، سرعة في الخدمة، وثقة تستحقها." data-en="Al Salam Medical Laboratory, accuracy in results, speed in service, and trust you deserve.">معمل السلام للتحاليل الطبية، دقة في النتائج، سرعة في الخدمة، وثقة تستحقها.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                        <li><a href="#about" data-ar="عن السلام" data-en="About">عن السلام</a></li>
+                        <li><a href="#faq" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a></li>
+                        <li><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-ar="خدماتنا" data-en="Services">خدماتنا</h4>
+                    <ul>
+                        <li><a href="#tests" data-ar="التحاليل والعروض" data-en="Tests & Offers">التحاليل والعروض</a></li>
+                        <li><a href="#home-visit" data-ar="الزيارات المنزلية" data-en="Home Visits">الزيارات المنزلية</a></li>
+                        <li><a href="#preparation" data-ar="التحضيرات" data-en="Preparations">التحضيرات</a></li>
+                        <li><a href="#results" data-ar="النتائج أونلاين" data-en="Online Results">النتائج أونلاين</a></li>
+                        <li><a href="#contact" data-ar="استشارات طبية" data-en="Medical Consultations">استشارات طبية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-ar="النشرة البريدية" data-en="Newsletter">النشرة البريدية</h4>
+                    <p data-ar="اشترك ليصلك جديد العروض والتحاليل" data-en="Subscribe to receive new offers and tests">اشترك ليصلك جديد العروض والتحاليل</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="بريدك الإلكتروني" data-ar-placeholder="بريدك الإلكتروني" data-en-placeholder="Your email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Al Salam Laboratory. <span data-ar="جميع الحقوق محفوظة." data-en="All Rights Reserved.">جميع الحقوق محفوظة.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ LOGIN MODAL ============ -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal glass">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="logo-icon"><i class="fas fa-flask"></i></div>
+                <h3 data-ar="تسجيل الدخول" data-en="Login">تسجيل الدخول</h3>
+                <p data-ar="مرحباً بعودتك! سجل دخولك للمتابعة" data-en="Welcome back! Login to continue">مرحباً بعودتك! سجل دخولك للمتابعة</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                    <input type="email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox">
+                        <span data-ar="تذكرني" data-en="Remember Me">تذكرني</span>
+                    </label>
+                    <a href="#" class="forgot" data-ar="نسيت كلمة المرور؟" data-en="Forgot Password?">نسيت كلمة المرور؟</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-ar="دخول" data-en="Login">دخول</button>
+                <div class="modal-divider"><span data-ar="أو" data-en="OR">أو</span></div>
+                <button type="button" class="btn btn-outline btn-full" data-ar="إنشاء حساب جديد" data-en="Create New Account">إنشاء حساب جديد</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ LIVE CHAT WIDGET ============ -->
+    <div class="chat-widget">
+        <button class="chat-toggle" id="chatToggle" aria-label="Chat">
+            <i class="fas fa-comments"></i>
+            <span class="chat-badge">1</span>
+        </button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <h4 data-ar="مساعد السلام" data-en="Salam Assistant">مساعد السلام</h4>
+                        <span class="chat-status"><i class="fas fa-circle"></i> <span data-ar="متصل الآن" data-en="Online now">متصل الآن</span></span>
+                    </div>
+                </div>
+                <button class="chat-close" id="chatClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="chat-message bot">
+                    <div class="chat-message-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="chat-message-content">
+                        <p data-ar="مرحباً بك في معمل السلام! 👋 كيف يمكنني مساعدتك اليوم؟" data-en="Welcome to Al Salam Laboratory! 👋 How can I help you today?">مرحباً بك في معمل السلام! 👋 كيف يمكنني مساعدتك اليوم؟</p>
+                    </div>
+                </div>
+                <div class="chat-quick-replies" id="chatQuickReplies">
+                    <button class="quick-reply" data-ar="أسعار التحاليل" data-en="Test Prices">أسعار التحاليل</button>
+                    <button class="quick-reply" data-ar="مواعيد العمل" data-en="Working Hours">مواعيد العمل</button>
+                    <button class="quick-reply" data-ar="حجز زيارة منزلية" data-en="Book Home Visit">حجز زيارة منزلية</button>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="اكتب رسالتك..." data-ar-placeholder="اكتب رسالتك..." data-en-placeholder="Type your message...">
+                <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ BACK TO TOP BUTTON ============ -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Custom Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
